@@ -1,3 +1,6 @@
+import base64
+import os
+
 import pandas as pd
 import plotly.express as px
 import psycopg2
@@ -52,6 +55,46 @@ st.markdown("""
 h2 {color: #1B5E20;}
 </style>
 """, unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------------
+# GAMBAR LATAR SAWAH (DIBURAMKAN)
+# Simpan foto bernama sawah.jpg (atau sawah.jpeg / sawah.png) di folder
+# yang sama dengan app.py. Kalau foto tidak ada, latar tetap gradasi hijau.
+# ---------------------------------------------------------------
+def pasang_latar(nama_file):
+    for nama in nama_file:
+        if os.path.exists(nama):
+            jenis = "png" if nama.lower().endswith(".png") else "jpeg"
+            with open(nama, "rb") as f:
+                isi = base64.b64encode(f.read()).decode()
+            st.markdown(f"""
+            <style>
+            .stApp::before {{
+                content: "";
+                position: fixed;
+                inset: 0;
+                background-image:
+                    linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)),
+                    url("data:image/{jenis};base64,{isi}");
+                background-size: cover;
+                background-position: center;
+                filter: blur(6px);
+                transform: scale(1.08);
+                z-index: 0;
+            }}
+            [data-testid="stAppViewContainer"], [data-testid="stHeader"] {{
+                position: relative;
+                z-index: 1;
+                background: transparent;
+            }}
+            [data-testid="stSidebar"] {{background-color: rgba(200, 230, 201, 0.92);}}
+            </style>
+            """, unsafe_allow_html=True)
+            return
+
+
+pasang_latar(["sawah.jpg", "sawah.jpeg", "sawah.png"])
 
 
 def kartu(kolom, label, nilai, catatan="", warna="hijau", warna_nilai=None):
