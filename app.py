@@ -31,16 +31,24 @@ WARNA_KARTU = {
 
 st.markdown("""
 <style>
-[data-testid="stSidebar"] {background-color: #E8F5E9;}
+.stApp {
+    background: linear-gradient(160deg, #E8F5E9 0%, #F1F8E9 40%, #FFFDE7 100%);
+    background-attachment: fixed;
+}
+[data-testid="stHeader"] {background: transparent;}
+[data-testid="stSidebar"] {background-color: #C8E6C9;}
+[data-testid="stSidebar"] a {color: #1B5E20; font-weight: 600;}
+.stPlotlyChart, [data-testid="stDataFrame"] {
+    background: #FFFFFF; border-radius: 14px; padding: 8px;
+    box-shadow: 0 1px 4px rgba(27, 94, 32, 0.12);
+}
 .banner {background: #2E7D32; color: #FFFFFF; border-radius: 16px; padding: 28px 32px; margin-bottom: 8px;}
 .banner h1 {color: #FFFFFF; margin: 0; font-size: 40px;}
 .banner p {color: #E8F5E9; margin: 6px 0 0 0; font-size: 17px;}
-.kartu {border-radius: 14px; padding: 18px 20px; height: 100%;}
+.kartu {border-radius: 14px; padding: 18px 20px; height: 100%; box-shadow: 0 1px 4px rgba(27, 94, 32, 0.12);}
 .kartu .label {font-size: 14px; color: #37474F;}
 .kartu .nilai {font-size: 30px; font-weight: 700; margin: 4px 0;}
 .kartu .catatan {font-size: 13px; color: #455A64;}
-.alur {display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:14px;}
-.alur span.kotak {border-radius:8px; padding:8px 12px; color:#FFFFFF; font-weight:600;}
 h2 {color: #1B5E20;}
 </style>
 """, unsafe_allow_html=True)
@@ -105,15 +113,6 @@ def ambil_neraca():
     return df
 
 
-@st.cache_data(ttl=600)
-def ambil_sumut():
-    kolom = ["tahun", "produksi_ton", "jumlah_penduduk"]
-    df = query("SELECT tahun, produksi_ton, jumlah_penduduk FROM data_sumut", kolom)
-    df["produksi_ton"] = pd.to_numeric(df["produksi_ton"], errors="coerce")
-    df["tahun"] = df["tahun"].astype(int)
-    return df
-
-
 try:
     df = ambil_produksi()
 except Exception as e:
@@ -129,11 +128,6 @@ try:
     neraca = ambil_neraca()
 except Exception:
     neraca = pd.DataFrame()
-
-try:
-    sumut = ambil_sumut()
-except Exception:
-    sumut = pd.DataFrame()
 
 daftar_tahun = sorted(df["tahun"].unique())
 
@@ -189,20 +183,6 @@ kartu(k2, "Luas Panen", f"{angka(total_luas)} ha", "Seluruh kabupaten/kota", "bi
 kartu(k3, "Produktivitas Rata-rata", f"{angka(produktivitas, 2)} ku/ha", "Produksi ÷ luas panen", "kuning")
 kartu(k4, "Kabupaten/Kota", f"{jumlah_wilayah}", "25 kabupaten, 8 kota", "ungu")
 st.write("")
-
-if not sumut.empty and tahun in sumut["tahun"].values:
-    resmi = sumut.loc[sumut["tahun"] == tahun, "produksi_ton"].iloc[0]
-    selisih = total_produksi - resmi
-    if abs(selisih) < 1:
-        st.success(
-            f"Total gabungan {jumlah_wilayah} kabupaten/kota sama persis dengan angka resmi "
-            f"BPS Sumut {tahun} ({angka(resmi, 2)} ton), jadi penggabungan data dari Neon sudah benar."
-        )
-    else:
-        st.warning(
-            f"Total gabungan kabupaten/kota berbeda {angka(selisih, 2)} ton dari angka resmi "
-            f"BPS Sumut {tahun} ({angka(resmi, 2)} ton). Periksa kembali data per kabupaten/kota."
-        )
 
 # ---------------------------------------------------------------
 # NERACA BERAS SUMATERA UTARA (RINGKAS)
@@ -406,19 +386,3 @@ with st.expander("Lihat semua data produksi padi"):
         "⬇️ Unduh CSV", df.to_csv(index=False).encode("utf-8"),
         file_name="produksi_padi_sumut.csv", mime="text/csv",
     )
-
-# ---------------------------------------------------------------
-# ALUR DATA
-# ---------------------------------------------------------------
-st.divider()
-st.markdown("**Alur data**")
-st.markdown(
-    '<div class="alur">'
-    '<span class="kotak" style="background:#2E7D32">33 database kabupaten/kota (Neon)</span><span>→</span>'
-    '<span class="kotak" style="background:#1565C0">Penggabungan (Google Colab)</span><span>→</span>'
-    '<span class="kotak" style="background:#6A1B9A">Database pusat (Neon)</span><span>→</span>'
-    '<span class="kotak" style="background:#B26A00">Website (Streamlit, kode di GitHub)</span>'
-    '</div>',
-    unsafe_allow_html=True,
-)
-st.caption("Data: BPS Provinsi Sumatera Utara, Susenas BPS (Kementan). Angka neraca beras adalah estimasi.")
