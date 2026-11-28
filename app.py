@@ -62,10 +62,16 @@ h2 {color: #1B5E20;}
 # Simpan foto bernama sawah.jpg (atau sawah.jpeg / sawah.png) di folder
 # yang sama dengan app.py. Kalau foto tidak ada, latar tetap gradasi hijau.
 # ---------------------------------------------------------------
-def pasang_latar(nama_file):
-    for nama in nama_file:
-        if os.path.exists(nama):
-            jenis = "png" if nama.lower().endswith(".png") else "jpeg"
+def pasang_latar():
+    # Cari file gambar yang namanya diawali "sawah" (sawah.jpg, sawah.jpg.jpeg, sawah.png, dll)
+    folder = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else "."
+    kandidat = sorted(
+        os.path.join(folder, f) for f in os.listdir(folder)
+        if f.lower().startswith("sawah") and f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))
+    )
+    for nama in kandidat:
+        if os.path.isfile(nama):
+            jenis = "png" if nama.lower().endswith(".png") else ("webp" if nama.lower().endswith(".webp") else "jpeg")
             with open(nama, "rb") as f:
                 isi = base64.b64encode(f.read()).decode()
             st.markdown(f"""
@@ -94,7 +100,7 @@ def pasang_latar(nama_file):
             return
 
 
-pasang_latar(["sawah.jpg", "sawah.jpeg", "sawah.png"])
+pasang_latar()
 
 
 def kartu(kolom, label, nilai, catatan="", warna="hijau", warna_nilai=None):
