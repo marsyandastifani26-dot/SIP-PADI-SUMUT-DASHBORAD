@@ -146,7 +146,7 @@ if not st.session_state.sudah_masuk:
         text-align: center;
         box-shadow: 0 6px 24px rgba(27, 94, 32, 0.18);
     }
-    .cover .ikon {font-size: 64px;}
+    .cover .ikon {display: flex; justify-content: center;}
     .cover .sambut {font-size: 20px; color: #2E7D32; font-weight: 600; margin-top: 8px;}
     .cover h1 {font-size: 44px; color: #1B5E20; margin: 6px 0 4px; line-height: 1.2;}
     .cover .sub {font-size: 17px; color: #37474F; margin: 0 0 20px;}
@@ -154,8 +154,14 @@ if not st.session_state.sudah_masuk:
         display: inline-block; background: #2E7D32; color: #FFFFFF;
         border-radius: 999px; padding: 8px 22px; font-weight: 600; font-size: 16px;
     }
+    div[data-testid="stElementContainer"]:has(div[data-testid="stButton"]),
+    div[data-testid="element-container"]:has(div.stButton),
+    div.stButton, div[data-testid="stButton"] {
+        width: 100% !important;
+        display: flex;
+        justify-content: center;
+    }
     div.stButton > button {
-        width: 100%;
         background: #F9A825; color: #1B1B1B; font-weight: 700; font-size: 18px;
         border: none; border-radius: 14px; padding: 14px 32px;
         box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
@@ -163,19 +169,17 @@ if not st.session_state.sudah_masuk:
     div.stButton > button:hover {background: #2E7D32; color: #FFFFFF;}
     </style>
     <div class="cover">
-        <div class="ikon">🌾</div>
+        <div class="ikon"><svg xmlns="http://www.w3.org/2000/svg" width="110" height="130" viewBox="0 0 100 120" role="img" aria-label="Ilustrasi tanaman padi"><path d="M50 118 C49 92 50 64 55 42 C58 28 66 18 76 18 C82 18 86 24 87 32" fill="none" stroke="#7CB342" stroke-width="2.6" stroke-linecap="round"/><path d="M53 52 C48 42 42 36 34 36 C30 36 28 40 29 44" fill="none" stroke="#7CB342" stroke-width="2" stroke-linecap="round"/><path d="M50 112 C38 98 28 80 22 58 C34 76 44 92 53 104 Z" fill="#43A047"/><path d="M50 108 C62 94 72 80 80 66 C74 84 64 98 53 112 Z" fill="#2E7D32"/><path d="M50 116 C42 108 36 98 33 86 C40 96 46 104 52 110 Z" fill="#66BB6A"/><ellipse cx="64" cy="27" rx="5" ry="2.8" transform="rotate(-35 64 27)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="70" cy="23" rx="5" ry="2.8" transform="rotate(-10 70 23)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="76" cy="24" rx="5" ry="2.8" transform="rotate(15 76 24)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="80" cy="30" rx="5" ry="2.8" transform="rotate(40 80 30)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="83" cy="37" rx="5" ry="2.8" transform="rotate(65 83 37)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="83" cy="45" rx="5" ry="2.8" transform="rotate(85 83 45)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="58" cy="32" rx="5" ry="2.8" transform="rotate(-65 58 32)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="61" cy="25" rx="5" ry="2.8" transform="rotate(-45 61 25)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="66" cy="20" rx="5" ry="2.8" transform="rotate(-20 66 20)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="72" cy="18" rx="5" ry="2.8" transform="rotate(0 72 18)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="78" cy="20" rx="5" ry="2.8" transform="rotate(25 78 20)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="82" cy="25" rx="5" ry="2.8" transform="rotate(50 82 25)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="85" cy="32" rx="5" ry="2.8" transform="rotate(70 85 32)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="86" cy="40" rx="5" ry="2.8" transform="rotate(85 86 40)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="86" cy="48" rx="5" ry="2.8" transform="rotate(95 86 48)" fill="#F2B632" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="50" cy="40" rx="5" ry="2.8" transform="rotate(-120 50 40)" fill="#F5C451" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="45" cy="35" rx="5" ry="2.8" transform="rotate(-150 45 35)" fill="#F5C451" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="39" cy="33" rx="5" ry="2.8" transform="rotate(-180 39 33)" fill="#F5C451" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="34" cy="35" rx="5" ry="2.8" transform="rotate(155 34 35)" fill="#F5C451" stroke="#B7791F" stroke-width="0.8"/><ellipse cx="31" cy="40" rx="5" ry="2.8" transform="rotate(125 31 40)" fill="#F5C451" stroke="#B7791F" stroke-width="0.8"/></svg></div>
         <div class="sambut">Selamat Datang di</div>
         <h1>Website Produksi Padi<br>Sumatera Utara</h1>
         <p class="sub">Sistem Informasi Produksi dan Neraca Beras Kabupaten/Kota</p>
-        <span class="kelompok">Oleh Kelompok 3</span>
+        <span class="kelompok">Oleh Kelompok 1</span>
     </div>
     """, unsafe_allow_html=True)
 
-    kiri, tengah, kanan = st.columns([1, 1, 1])
-    with tengah:
-        if st.button("Masuk ke Halaman Utama ➜"):
-            st.session_state.sudah_masuk = True
-            st.rerun()
+    if st.button("Masuk ke Halaman Utama ➜"):
+        st.session_state.sudah_masuk = True
+        st.rerun()
     st.stop()
 
 
@@ -271,6 +275,7 @@ st.sidebar.markdown(
     '</div>',
     unsafe_allow_html=True,
 )
+st.sidebar.markdown('<div style="height: 14px;"></div>', unsafe_allow_html=True)
 if st.sidebar.button("🏠 Kembali ke Cover"):
     st.session_state.sudah_masuk = False
     st.rerun()
