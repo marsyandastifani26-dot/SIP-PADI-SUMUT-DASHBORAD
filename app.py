@@ -34,6 +34,7 @@ WARNA_KARTU = {
 
 st.markdown("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 .stApp {
     background: linear-gradient(160deg, #E8F5E9 0%, #F1F8E9 40%, #FFFDE7 100%);
     background-attachment: fixed;
@@ -53,6 +54,29 @@ st.markdown("""
 .kartu .nilai {font-size: 30px; font-weight: 700; margin: 4px 0;}
 .kartu .catatan {font-size: 13px; color: #455A64;}
 h2 {color: #1B5E20;}
+
+/* Font */
+.stApp *:not([data-testid="stIconMaterial"]):not([class*="material"]):not([class*="Icon"]) {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Menu sidebar berbentuk kotak */
+.menu-judul {font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #1B5E20; margin: 8px 0 10px;}
+.menu {display: flex; flex-direction: column; gap: 8px;}
+.menu a {
+    display: block;
+    background: #FFFFFF;
+    color: #1B5E20 !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border-left: 5px solid #2E7D32;
+    box-shadow: 0 1px 3px rgba(27, 94, 32, 0.15);
+    transition: background 0.2s, color 0.2s;
+}
+.menu a:hover {background: #2E7D32; color: #FFFFFF !important;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -184,13 +208,16 @@ daftar_tahun = sorted(df["tahun"].unique())
 # SIDEBAR
 # ---------------------------------------------------------------
 tahun = st.sidebar.selectbox("Pilih Tahun", daftar_tahun, index=len(daftar_tahun) - 1)
-st.sidebar.markdown("**MENU**")
 st.sidebar.markdown(
-    "- [Dashboard Sumatera Utara](#ringkasan)\n"
-    "- [Sebaran & Kontribusi](#sebaran)\n"
-    "- [Peringatan Penurunan](#peringatan)\n"
-    "- [Neraca Beras](#neraca)\n"
-    "- [Detail Kabupaten/Kota](#detail)"
+    '<div class="menu-judul">MENU</div>'
+    '<div class="menu">'
+    '<a href="#ringkasan">📊 Dashboard Sumatera Utara</a>'
+    '<a href="#sebaran">🗺️ Sebaran &amp; Kontribusi</a>'
+    '<a href="#peringatan">⚠️ Peringatan Penurunan</a>'
+    '<a href="#neraca">🍚 Neraca Beras</a>'
+    '<a href="#detail">🔎 Detail Kabupaten/Kota</a>'
+    '</div>',
+    unsafe_allow_html=True,
 )
 st.sidebar.caption(
     "Sumber: BPS Provinsi Sumatera Utara. Produksi dalam ton Gabah Kering Giling (GKG). "
